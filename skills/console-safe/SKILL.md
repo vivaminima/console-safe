@@ -11,8 +11,8 @@ Runs a CLI under other console encodings (cp949, cp1252, ascii) and shows where 
 
 Use `python` (Windows: `py -3` also works; macOS/Linux: `python3`). On Windows add `-X utf8` if the console shows broken characters.
 
-    python "${CLAUDE_PLUGIN_ROOT}/consolesafe.py" -- <command and args>
-    python "${CLAUDE_PLUGIN_ROOT}/consolesafe.py" --encodings cp949,cp1252,ascii --timeout 30 -- <command>
+    python "${CLAUDE_PLUGIN_ROOT}/engine/consolesafe_pro.py" -- <command and args>
+    python "${CLAUDE_PLUGIN_ROOT}/engine/consolesafe_pro.py" --encodings cp949,cp1252,ascii --timeout 30 -- <command>
 
 Run it from the user's project folder and pass the path they mean. If no path is given, ask which folder or file to check.
 

@@ -1,0 +1,21 @@
+# Console Safe - fail the build when the command-line tool crashes on a legacy console encoding.
+# Copy this file to .github/workflows/console-safe.yml, copy the Console Safe Pro "engine" folder to
+# tools/console-safe/ in your repository, and change the command on the last line to yours.
+name: console-safe
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  console-safe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Runs your command under utf-8, cp949 and ascii with its output captured.
+      # Each crash becomes an annotation on the line that printed the character, and the step fails.
+      - name: Console Safe (utf-8, cp949, ascii)
+        run: python tools/console-safe/consolesafe_pro.py --encodings utf-8,cp949,ascii --format github -- python mytool.py --help
