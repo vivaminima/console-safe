@@ -107,7 +107,7 @@ def closing_line(report):
     """One closing line with the real numbers. Nothing when nothing crashed."""
     if not report["crashed"]:
         return None
-    return ("%d of %d encodings crashed. The file and line of each crash, three fixes and a CI example are in Pro."
+    return ("%d of %d encodings crashed."
             % (report["crashed"], report["total"]))
 
 
